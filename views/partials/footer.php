@@ -1,0 +1,41 @@
+  <footer class="situs">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="merek">
+            <svg class="merek-svg" style="width:36px;height:36px;" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M42 24C42 15 58 15 58 24C58 30 50 32 50 37" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M50 37L23 51C17 54 15 61 17 72C19 82 29 85 41 82C52 79 64 68 64 58C64 50 55 48 50 55C45 48 36 50 36 58C36 65 41 71 46 75" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M50 37L77 51C83 54 85 61 83 72C81 82 71 85 59 82C56 81 54 80 52 79" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="merek-text">
+              <span class="merek-title" style="font-size:17px;">NARAHIKA</span>
+              <span class="merek-sub">PRELOVED MARKETPLACE</span>
+            </span>
+          </div>
+          <p>Jual beli barang seken terpercaya dengan sistem Rekber Narahika. Dana ditahan aman hingga barang kamu cek &amp; sesuai deskripsi.</p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Jelajahi</h4>
+          <a href="<?= e(url('/')) ?>">Katalog Produk</a>
+          <a href="<?= e(url('wishlist')) ?>">Wishlist</a>
+          <a href="<?= e(url('keranjang')) ?>">Keranjang</a>
+        </div>
+
+        <div class="footer-links">
+          <h4>Akun &amp; Toko</h4>
+          <a href="<?= e(url('dashboard')) ?>">Dashboard</a>
+          <a href="<?= e(url('profil/riwayat')) ?>">Riwayat Pesanan</a>
+          <a href="<?= e(url('seller/daftar')) ?>">Mulai Berjualan</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <?= date('Y') ?> NARAHIKA PRELOVED MARKETPLACE. Semua hak dilindungi.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

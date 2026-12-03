@@ -1,0 +1,80 @@
+<?php
+$sudahLogin    = isset($_SESSION['user_id']);
+$role          = $_SESSION['role'] ?? 'buyer';
+$adalahPenjual = $sudahLogin && $role === 'seller';
+
+$checkout        = $_SESSION['checkout'] ?? null;
+$jumlahKeranjang = keranjangJumlahQty();
+$jumlahWishlist  = count($_SESSION['wishlist'] ?? []);
+$error           = $_SESSION['flash_error'] ?? '';
+unset($_SESSION['flash_error']);
+
+$pageTitle = 'Rekening Bersama - Narahika Preloved Store';
+require dirname(__DIR__) . '/partials/header.php';
+?>
+
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>Rekening Bersama (Escrow)</h1>
+        <?php if ($checkout !== null): ?>
+          <p>Pesanan <strong><?= e($checkout['nomor']) ?></strong> &middot; <a href="<?= e(url('pembayaran')) ?>">Ganti metode</a></p>
+        <?php endif; ?>
+      </div>
+    </div>
+
+    <?php if ($error !== ''): ?><p class="pesan pesan-error"><?= e($error) ?></p><?php endif; ?>
+
+    <?php if ($checkout === null): ?>
+      <section class="kosong">
+        <h3>Tidak Ada Tagihan</h3>
+        <p>Selesaikan checkout dulu sebelum membayar.</p>
+        <a class="btn btn-primary" href="<?= e(url('keranjang')) ?>">Buka Keranjang</a>
+      </section>
+    <?php else: ?>
+      <div class="grid-2" style="align-items:start;">
+        <section class="panel">
+          <h3>Transfer ke Rekening Narahika</h3>
+          <div class="detail-harga" style="margin:4px 0 14px;"><?= rupiah((int) $checkout['total']) ?></div>
+
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Bank</th><td>BCA (Virtual Account)</td></tr>
+                <tr><th>Nomor VA</th><td><strong><?= e(nomor_virtual_account($checkout['nomor'])) ?></strong></td></tr>
+                <tr><th>Atas Nama</th><td>Narahika Escrow</td></tr>
+                <tr><th>Nominal</th><td><strong><?= rupiah((int) $checkout['total']) ?></strong></td></tr>
+                <tr><th>Batas Bayar</th><td>24 jam sejak pesanan dibuat (simulasi)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <form action="<?= e(url('aksi/bayar')) ?>" method="POST" enctype="multipart/form-data" class="panel stack">
+          <?= csrf_field() ?>
+          <input type="hidden" name="aksi" value="bayar" />
+          <input type="hidden" name="metode" value="transfer" />
+
+          <h3>Konfirmasi Pembayaran</h3>
+          <div class="form-group mb-0">
+            <label for="bank_pengirim">Bank Pengirim</label>
+            <select id="bank_pengirim" name="bank_pengirim" required>
+              <option value="BCA">BCA</option>
+              <option value="BRI">BRI</option>
+              <option value="BNI">BNI</option>
+              <option value="Mandiri">Mandiri</option>
+              <option value="CIMB Niaga">CIMB Niaga</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+
+          <div class="row-actions">
+            <button type="submit" class="btn-lg">Saya Sudah Transfer (Simulasi)</button>
+            <a class="btn btn-outline btn-lg" href="<?= e(url('pembayaran')) ?>">Ganti Metode</a>
+          </div>
+        </form>
+      </div>
+    <?php endif; ?>
+  </main>
+
+<?php require dirname(__DIR__) . '/partials/footer.php'; ?>
