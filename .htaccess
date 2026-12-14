@@ -1,0 +1,4 @@
+RewriteEngine On
+
+# Arahkan semua request ke folder public/ (docroot aplikasi).
+RewriteRule ^(?!public/)(.*)$ public/$1 [L]
